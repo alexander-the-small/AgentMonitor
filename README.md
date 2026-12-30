@@ -132,6 +132,17 @@ The app requests **network client** entitlement and disables App Sandbox so it c
 
 ---
 
+## Screenshots
+
+### Hierarchy View
+![Hierarchy View](docs/screenshots/hierarchy.png)
+
+### Graph View
+![Graph View](docs/screenshots/graph.png)
+
+
+---
+
 ## Contributing
 
 Pull requests are welcome. Useful areas:
