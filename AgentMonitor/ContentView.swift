@@ -86,10 +86,12 @@ struct ContentView: View {
                             }
                             .listStyle(.inset)
                             .scrollContentBackground(.hidden)
+                            .id(store.scope)
                         }
                     } else {
                         LaunchGraphView(roots: store.treeNodes, selectedNodeID: $store.selectedNodeID, traffic: store.traffic,
                                         firstPromptTime: store.firstPromptTime)
+                            .id(store.scope)
                     }
 
                     if store.showEventConsole {
@@ -108,6 +110,7 @@ struct ContentView: View {
 
                 if store.showInspector {
                     InspectorView(store: store)
+                        .id("\(store.selectedNodeID ?? "none")|\(store.scope.rawValue)")
                         .frame(minWidth: 280, idealWidth: 320, maxWidth: 420)
                 }
             }
@@ -503,7 +506,7 @@ private struct InspectorView: View {
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.secondary)
                         ScrollView {
-                            LazyVStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: 8) {
                                 PromptBlocks(store: store, node: node, history: history)
                             }
                         }
